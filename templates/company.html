@@ -12,10 +12,50 @@
       <p class="teaser">{{ c.teaser }}</p>
       <ul class="chips">{% for chip in c.chips %}<li>{{ chip }}</li>{% endfor %}</ul>
       <div class="btn-row">
-        <a class="btn btn-light btn-xl" id="visit-{{ slug }}" href="{{ c.site }}" target="_blank" rel="noopener" data-point="{{ slug }}">Visit website {{ icon('arrow') }}</a>
+        <a class="btn btn-light btn-xl" id="visit-{{ slug }}" href="{{ url_for('contact', company=slug) }}" data-point="{{ slug }}" data-msg="Ready? Click here and tell us what you need.">{{ c.cta or 'Send an enquiry' }} {{ icon('arrow') }}</a>
+        <a class="btn btn-outline btn-xl" href="#offer">See what we offer</a>
       </div>
     </div>
     <div class="co-robot big">{{ robot(slug, '#visit-' ~ slug, true) }}</div>
+  </div>
+</section>
+
+{% if c.model %}
+<section class="list" id="model">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Our model</span><h2>Simple pricing. Shared success.</h2><p>{{ c.line }}</p></div>
+    <div class="card-grid">
+      {% for title, text in c.model %}<div class="card"><span class="card-num">{{ loop.index }}</span><h3>{{ title }}</h3><p>{{ text }}</p></div>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="values" id="offer">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">{{ c.name }}</span>
+      <h2>What we offer</h2>
+      <p>{{ c.line }}</p>
+    </div>
+    <div class="card-grid">
+      {% for title, text in c['items'] %}
+      <div class="card"><span class="card-num">{{ '%02d' % loop.index }}</span><h3>{{ title }}</h3><p>{{ text }}</p></div>
+      {% endfor %}
+    </div>
+    {% if c.offer %}
+    <p class="section-head" style="margin:2.4rem auto 0"><strong>{{ c.offer }}</strong></p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="cta-band {{ slug }}">
+  <div class="wrap">
+    <h2>Talk to {{ c.name }}</h2>
+    <p>Tell us what you need. We will call you soon.</p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn-light" href="{{ url_for('contact', company=slug) }}">Send an enquiry {{ icon('arrow') }}</a>
+    </div>
   </div>
 </section>
 {% endblock %}

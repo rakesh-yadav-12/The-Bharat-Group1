@@ -2,3 +2,11 @@ enquiries.db
 __pycache__/
 venv/
 .github/
+.env
+steel/.env
+instance/
+*.pyc
+tech/bharattech.db
+tech/instance/
+tech/uploads/*
+!tech/uploads/.gitkeep

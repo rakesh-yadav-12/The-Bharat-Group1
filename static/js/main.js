@@ -1,5 +1,8 @@
 (() => {
   document.documentElement.classList.add("js-on");
+  const hdr = document.querySelector(".site-header"), top = document.querySelector(".to-top");
+  const onScroll = () => { const y = window.scrollY; if (hdr) hdr.classList.toggle("scrolled", y > 10); if (top) top.classList.toggle("show", y > 600); };
+  onScroll();
   // reveal elements (footer companies) when they scroll into view
   const rev = [...document.querySelectorAll(".reveal")];
   if ("IntersectionObserver" in window) {
@@ -17,15 +20,15 @@
 
   // what each robot says when nobody is hovering
   const GREET = {
-    steel: "Hi! I am the Steel guide. Need strong steel for your project? Click \"Visit website\" and I will show you.",
-    tech:  "Hello! I am the Tech guide. Want a website or software? Click \"Visit website\" and I will show you."
+    steel: "Hi! I am the Steel guide. Need strong steel for your project? Click \"Visit The Bharat Steel\" and I will show you.",
+    tech:  "Hello! I am the Tech guide. Want a website or software? Click the button and I will help you get started."
   };
   // what a robot says when it points at something
   function lineFor(el) {
     const kind = el.dataset.point;
     if (el.dataset.msg) return el.dataset.msg;
     if (el.id && el.id.startsWith("visit-"))
-      return `This is the way! Click here to visit the ${NAMES[kind]} website.`;
+      return `This is the way! Click here to visit ${NAMES[kind]}.`;
     if (kind === "steel") return "Looking for steel? Click The Bharat Steel here and I will take you there.";
     if (kind === "tech")  return "Need a website or software? Click The Bharat Tech here and I will take you there.";
     return "Click here and I will take you there.";
@@ -106,13 +109,21 @@
     el.addEventListener("mouseleave", release);
     el.addEventListener("blur", release);
     el.addEventListener("click", e => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-      e.preventDefault();
-      pointAt(el);                       // robot points and speaks first, then we go
-      const url = el.href, newTab = el.target === "_blank";
-      setTimeout(() => newTab ? window.open(url, "_blank", "noopener") : (location.href = url), 750);
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      pointAt(el);                       // robot points; the browser then navigates natively
+      // clicking the link of the page you are already on: scroll to top instead of a dead reload
+      if (el.tagName === "A" && el.href) {
+        const u = new URL(el.href, location.href);
+        if (u.origin === location.origin && u.pathname === location.pathname && u.search === location.search && !u.hash) {
+          e.preventDefault();
+          window.scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"});
+        }
+      }
     });
   });
+
+  // coming back with the Back button restores the page from cache: reset the guide so every link works again
+  window.addEventListener("pageshow", e => { if (e.persisted) release(); });
 
   // touch screens have no hover: point when the user touches a target
   document.addEventListener("touchstart", e => {
@@ -120,9 +131,18 @@
     if (t) pointAt(t);
   }, {passive: true});
 
-  const refresh = () => { if (current) aim(current); else robots.forEach(r => { const el = r.dataset.cta && document.querySelector(r.dataset.cta); if (el) { const [dx, dy] = vectorTo(r, el); setAngle(r, Math.atan2(dy, dx) * 180 / Math.PI); } }); };
-  window.addEventListener("resize", refresh);
-  window.addEventListener("scroll", refresh, {passive: true});
+  const refresh = () => { if (current) aim(current); else robots.forEach(r => { if (r._vis === false) return; const el = r.dataset.cta && document.querySelector(r.dataset.cta); if (el) { const [dx, dy] = vectorTo(r, el); setAngle(r, Math.atan2(dy, dx) * 180 / Math.PI); } }); };
+  // one scroll handler, once per frame (it used to measure the page on every scroll event)
+  let ticking = false;
+  const onFrame = () => { ticking = false; onScroll(); refresh(); };
+  const schedule = () => { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } };
+  window.addEventListener("resize", schedule);
+  window.addEventListener("scroll", schedule, {passive: true});
+  // only keep the robots that are on screen up to date
+  if ("IntersectionObserver" in window) {
+    const vio = new IntersectionObserver(es => es.forEach(e => { e.target._vis = e.isIntersecting; }), {rootMargin: "150px"});
+    robots.forEach(r => vio.observe(r));
+  } else robots.forEach(r => { r._vis = true; });
   window.addEventListener("load", () => robots.forEach(r => { r._msg = ""; rest(r); }));
   robots.forEach(r => setTimeout(() => rest(r), 500));
 

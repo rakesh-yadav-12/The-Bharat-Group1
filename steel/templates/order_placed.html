@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Order placed | The Bharat Steel{% endblock %}{% block body %}
+<div class="ct-empty ct-done"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg>
+<h2>Thank you, {{ o.customer }}!</h2><p>Your order <b>#{{ o.id[-6:]|upper }}</b> is received. We will call or WhatsApp {{ o.phone }} with pricing and dispatch details.</p>
+<div class="ct-sum">{% for it in o['items'] %}<div><span>{{ it.name }}</span><b>{{ '%g'|format(it.qty) }} {{ it.unit }}</b></div>{% endfor %}</div>
+<div class="ct-actions"><a class="ct-place" href="{{ B }}/slip/{{ o.id }}">Download order slip (PDF)</a><a class="ct-ghost" target="_blank" rel="noopener" href="https://wa.me/{{ C.whatsapp }}?text=Hi, I placed order %23{{ o.id[-6:]|upper }}">Chat on WhatsApp</a><a class="ct-ghost" href="{{ B }}/products">Continue shopping</a></div></div>
+{% endblock %}

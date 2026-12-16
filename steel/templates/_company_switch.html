@@ -1,0 +1,85 @@
+{% if request.script_root %}
+{#- Company switcher dropdown. Set cs_current ('steel' or 'tech') before including. -#}
+<style>
+.cs{position:relative;display:inline-block;flex:none;font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1;-webkit-font-smoothing:antialiased}
+.cs *{box-sizing:border-box}
+.cs-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 10px 0 8px;border-radius:10px;border:1px solid #d5def0;background:#f4f7fc;color:#0a2a6b;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,box-shadow .2s}
+.cs-btn:hover,.cs.open .cs-btn{background:#e8eefb;border-color:#b9c8e8}
+.cs-btn:focus-visible{outline:2px solid #ff6a00;outline-offset:2px}
+.cs-ic{width:24px;height:24px;border-radius:7px;background:#0a2a6b;color:#fff;display:inline-flex;align-items:center;justify-content:center;position:relative;flex:none}
+.cs-ic svg{width:14px;height:14px}
+.cs-ic::after{content:"";position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:#ff6a00;border:2px solid #f4f7fc}
+.cs-cur{max-width:130px;overflow:hidden;text-overflow:ellipsis}
+.cs-chev{width:14px;height:14px;color:#5b6b8f;transition:transform .2s;flex:none}
+.cs.open .cs-chev{transform:rotate(180deg)}
+.cs-panel{position:absolute;left:0;top:calc(100% + 10px);width:380px;max-width:calc(100vw - 24px);background:#fff;border:1px solid #e2e8f5;border-radius:16px;box-shadow:0 24px 48px -12px rgba(10,42,107,.28),0 2px 6px rgba(10,42,107,.08);padding:8px;z-index:2000;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
+.cs.open .cs-panel{opacity:1;visibility:visible;transform:none}
+.cs-head{display:flex;align-items:center;gap:8px;padding:8px 10px 10px;color:#7a88a5;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.cs-head svg{width:13px;height:13px}
+.cs-item{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;border:1px solid transparent;color:#0a2a6b!important;text-decoration:none!important;transition:background .15s,border-color .15s}
+a.cs-item:hover,a.cs-item:focus-visible{background:#f0f4fc;border-color:#dbe5f7;outline:none}
+.cs-item.on{background:#fff7ef;border-color:#ffd9b8;cursor:default}
+.cs-logo{width:92px;height:42px;flex:none;border-radius:8px;background:#fff;border:1px solid #e8edf7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cs-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.cs-txt{min-width:0;flex:1}
+.cs-txt b{display:block;white-space:nowrap;font-size:13.5px;font-weight:700;color:#0a2a6b;margin-bottom:4px}
+.cs-txt small{display:block;font-size:11.5px;font-weight:400;color:#5b6b8f;line-height:1.3}
+.cs-tag{flex:none;font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.cs-here{background:#ff6a00;color:#fff;display:inline-flex;align-items:center;gap:4px}
+.cs-here::before{content:"";width:5px;height:5px;border-radius:50%;background:#fff}
+.cs-go{color:#1d4fa8;background:#e8eefb;display:inline-flex;align-items:center;gap:3px}
+.cs-go svg{width:11px;height:11px}
+.cs-sep{height:1px;background:#edf1f9;margin:6px 8px}
+@media(max-width:640px){.cs-cur,.cs-chev{display:none}.cs-btn{padding:0 6px;gap:0;height:36px}.cs-panel{position:fixed;left:12px;right:12px;top:68px;width:auto;max-width:none}.cs-logo{width:80px}}
+{% if cs_current == 'steel' %}@media(max-width:1023px){.cs-cur,.cs-chev{display:none}.cs-btn{padding:0 6px;gap:0}.bt-head a[aria-label="Emergency call"]>span>span{display:none!important}}
+@media(min-width:768px) and (max-width:1023px){.bt-head .navlink{padding:.5rem .7rem}}
+@media(max-width:420px){.bt-head>div{gap:.4rem!important}.bt-head .brand-logo{width:88px;height:auto}}
+@media(max-width:380px){.bt-head a[aria-label="Emergency call"]{padding-left:.65rem;padding-right:.65rem}.bt-head a[aria-label="Emergency call"]>span{display:none}.bt-head>div{gap:.3rem!important}}{% endif %}
+@media print{.cs{display:none}}
+</style>
+<div class="cs" id="cs">
+  <button type="button" class="cs-btn" id="csBtn" aria-haspopup="true" aria-expanded="false" aria-controls="csPanel" title="Switch company">
+    <span class="cs-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></span>
+    <span class="cs-cur">{% if cs_current == 'steel' %}Bharat Steel{% else %}Bharat Tech{% endif %}</span>
+    <svg class="cs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="cs-panel" id="csPanel" role="menu" aria-label="The Bharat Group companies">
+    <div class="cs-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>Our companies</div>
+    <a class="cs-item" role="menuitem" href="/" title="The Bharat Group">
+      <span class="cs-logo"><img src="/static/img/group.png" alt="The Bharat Group" loading="lazy" decoding="async"></span>
+      <span class="cs-txt"><b>The Bharat Group</b><small>Group home &amp; all companies</small></span>
+      <span class="cs-tag cs-go">Visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <div class="cs-sep"></div>
+    {% if cs_current == 'steel' %}
+    <a class="cs-item on" role="menuitem" aria-current="page" href="/steel/" title="The Bharat Steel">
+      <span class="cs-logo"><img src="/steel/static/logo-sm.png" alt="The Bharat Steel" loading="lazy" decoding="async"></span>
+      <span class="cs-txt"><b>The Bharat Steel</b><small>TMT, structural steel, pipes</small></span>
+      <span class="cs-tag cs-here">You are here</span>
+    </a>
+    <a class="cs-item" role="menuitem" href="/tech/" title="The Bharat Tech">
+      <span class="cs-logo"><img src="/tech/static/img/logo.png" alt="The Bharat Tech" loading="lazy" decoding="async"></span>
+      <span class="cs-txt"><b>The Bharat Tech</b><small>Websites, software &amp; AI</small></span>
+      <span class="cs-tag cs-go">Visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    {% else %}
+    <a class="cs-item" role="menuitem" href="/steel/" title="The Bharat Steel">
+      <span class="cs-logo"><img src="/steel/static/logo-sm.png" alt="The Bharat Steel" loading="lazy" decoding="async"></span>
+      <span class="cs-txt"><b>The Bharat Steel</b><small>TMT, structural steel, pipes</small></span>
+      <span class="cs-tag cs-go">Visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="cs-item on" role="menuitem" aria-current="page" href="/tech/" title="The Bharat Tech">
+      <span class="cs-logo"><img src="/tech/static/img/logo.png" alt="The Bharat Tech" loading="lazy" decoding="async"></span>
+      <span class="cs-txt"><b>The Bharat Tech</b><small>Websites, software &amp; AI</small></span>
+      <span class="cs-tag cs-here">You are here</span>
+    </a>
+    {% endif %}
+  </div>
+</div>
+<script>(function(){var w=document.getElementById('cs'),b=document.getElementById('csBtn');if(!w||!b)return;
+function set(o){w.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(e){e.stopPropagation();set(!w.classList.contains('open'))});
+document.addEventListener('click',function(e){if(!w.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList.contains('open')){set(false);b.focus()}});
+})();</script>
+{% endif %}

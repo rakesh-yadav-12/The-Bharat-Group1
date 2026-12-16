@@ -9,23 +9,24 @@
 <meta name="description" content="The Bharat Group: The Bharat Steel and The Bharat Tech. Connect, Innovate, Grow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='img/group.png') }}">
+<meta name="theme-color" content="#0a2a6b">
+<meta property="og:title" content="The Bharat Group">
+<meta property="og:description" content="The Bharat Steel and The Bharat Tech. Connect, Innovate, Grow.">
+<meta property="og:image" content="{{ url_for('static', filename='img/group.png', _external=True) }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='footer.css') }}?v=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"></noscript>
 </head>
 <body class="{% block theme %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
 <div class="watermark" aria-hidden="true">
   {% for n in ([slug] if slug is defined else ["tech", "steel"]) %}{% for i in range(4 if slug is defined else 2) %}
-  <img src="{{ url_for('static', filename='img/' ~ n ~ '-wm.png') }}" alt="">{% endfor %}{% endfor %}
+  <img src="{{ url_for('static', filename='img/' ~ n ~ '-wm.png') }}" alt="" decoding="async">{% endfor %}{% endfor %}
 </div>
 
 <!-- ============ HEADER ============ -->
-<div class="topbar">
-  <div class="wrap">
-    <span>{{ icon('mail') }}<a href="mailto:{{ email }}">{{ email }}</a></span>
-    <span>{{ icon('phone') }}<a href="tel:{{ phone|replace(' ', '') }}">{{ phone }}</a></span>
-    <span class="topbar-tag">Connect &bull; Innovate &bull; Grow</span>
-  </div>
-</div>
 <header class="site-header" id="top">
   <div class="wrap header-row">
     <a class="brand" href="{{ url_for('home') }}" aria-label="The Bharat Group home">
@@ -42,71 +43,13 @@
   </div>
 </header>
 
-<main>{% block content %}{% endblock %}</main>
+<main id="main">{% block content %}{% endblock %}</main>
 
-<!-- ============ SOCIAL PLATFORMS (separate section) ============ -->
-<section class="social-band" aria-labelledby="social-h">
-  <div class="wrap social-row">
-    <div>
-      <h2 id="social-h">Follow The Bharat Group</h2>
-      <p>Updates, projects and offers on our social platforms.</p>
-    </div>
-    <ul class="social-list">
-      {% for name, url, key in social %}
-      <li><a class="social-btn social-{{ key }}" href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ name }}">{{ icon(key) }}<span>{{ name }}</span></a></li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
+<!-- ============ FOOTER (same look as The Bharat Tech) ============ -->
+{% include "_footer.html" %}
 
-<!-- ============ FOOTER (separate section) ============ -->
-<footer class="site-footer">
-  <div class="wrap family" aria-labelledby="fam-h">
-    <p class="family-eyebrow">The Bharat Group family</p>
-    <h2 id="fam-h">Our Child Companies</h2>
-    <div class="family-row">
-      <div class="fam-card steel reveal" style="--d:0s">
-        <img src="{{ url_for('static', filename='img/steel.png') }}" alt="The Bharat Steel">
-        <span class="fam-tag">Child company of The Bharat Group</span>
-      </div>
-      <div class="fam-join" aria-hidden="true"><i></i><b>+</b><i></i></div>
-      <div class="fam-card tech reveal" style="--d:.18s">
-        <img src="{{ url_for('static', filename='img/tech.png') }}" alt="The Bharat Tech">
-        <span class="fam-tag">Child company of The Bharat Group</span>
-      </div>
-    </div>
-  </div>
-  <div class="wrap footer-grid">
-    <div class="f-brand">
-      <img src="{{ url_for('static', filename='img/group.png') }}" alt="The Bharat Group">
-      <p>One group. Steel and technology. A unified platform for a stronger tomorrow.</p>
-    </div>
-    <div>
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="{{ url_for('home') }}">Home</a></li>
-        <li><a href="{{ url_for('contact') }}">Contact us</a></li>
-        <li><a href="{{ url_for('contact') }}">Send an enquiry</a></li>
-        <li><a href="#top">Back to top</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Get in Touch</h3>
-      <ul class="f-contact">
-        <li>{{ icon('mail') }}<a href="mailto:{{ email }}">{{ email }}</a></li>
-        <li>{{ icon('phone') }}<a href="tel:{{ phone|replace(' ', '') }}">{{ phone }}</a></li>
-        <li>{{ icon('whatsapp') }}<a href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener">WhatsApp us</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <div class="wrap">
-      <p>© {{ year }} The Bharat Group. The Bharat Steel and The Bharat Tech are our companies.</p>
-      <p>Connect &bull; Innovate &bull; Grow</p>
-    </div>
-  </div>
-</footer>
-
+<button class="to-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&uarr;</button>
 <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/prefetch.js') }}" defer></script>
 </body>
 </html>

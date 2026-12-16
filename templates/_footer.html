@@ -1,0 +1,58 @@
+{#- Footer: same design as The Bharat Tech. Group's own logo + order: Parent (Group), Steel, Tech. -#}
+<footer class="bt-footer">
+ <div class="ft-wrap">
+  <div class="ft-row">
+   <div class="ft-col ft-col-brand">
+    <div class="ft-brand"><a href="{{ url_for('home') }}" aria-label="The Bharat Group home"><img loading="lazy" decoding="async" src="{{ url_for('static', filename='img/group.png') }}" alt="The Bharat Group"></a></div>
+    <p class="ft-tag">Connect &bull; Innovate &bull; Grow</p>
+    <p class="ft-text">One group. Steel and technology. A unified platform for a stronger tomorrow.</p>
+   </div>
+   <div class="ft-col">
+    <h6 class="ft-h">Quick Links</h6>
+    <ul class="ft-links">
+     <li><a href="{{ url_for('home') }}">Home</a></li>
+     <li><a href="{{ url_for('company', slug='steel') }}">The Bharat Steel</a></li>
+     <li><a href="{{ url_for('company', slug='tech') }}">The Bharat Tech</a></li>
+     <li><a href="{{ url_for('contact') }}">Contact us</a></li>
+     <li><a href="{{ url_for('contact') }}">Send an enquiry</a></li>
+     <li><a href="#top">Back to top</a></li>
+    </ul>
+   </div>
+   <div class="ft-col">
+    <h6 class="ft-h">Get in Touch</h6>
+    <ul class="ft-links">
+     <li><a href="mailto:{{ email }}"><i class="bi bi-envelope-fill"></i> {{ email }}</a></li>
+     <li><a href="tel:{{ phone|replace(' ', '') }}"><i class="bi bi-telephone-fill"></i> {{ phone }}</a></li>
+     <li><a href="https://wa.me/{{ whatsapp }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp us</a></li>
+     {% if address %}<li><span class="ft-plain"><i class="bi bi-geo-alt-fill"></i> {{ address }}</span></li>{% endif %}
+    </ul>
+   </div>
+   <div class="ft-col ft-col-group">
+    <h6 class="ft-h">Our Group</h6>
+    <p class="ft-text mb-2">The Bharat Group brings together The Bharat Steel and The Bharat Tech.</p>
+    <div class="ft-group">
+     <a class="ft-co is-here" href="{{ url_for('home') }}" title="The Bharat Group" aria-current="page"><span class="tile"><img loading="lazy" decoding="async" src="{{ url_for('static', filename='img/group.png') }}" alt="The Bharat Group"></span><small>Group</small>
+      <span class="ft-pop"><img loading="lazy" decoding="async" src="{{ url_for('static', filename='img/group.png') }}" alt="" width="270"></span></a>
+     <a class="ft-co" href="{{ url_for('company', slug='steel') }}" title="The Bharat Steel"><span class="tile"><img loading="lazy" decoding="async" src="{{ url_for('static', filename='img/steel.png') }}" alt="The Bharat Steel"></span><small>Steel</small>
+      <span class="ft-pop"><img loading="lazy" decoding="async" src="{{ url_for('static', filename='img/steel.png') }}" alt="" width="270"></span></a>
+     <a class="ft-co" href="{{ url_for('company', slug='tech') }}" title="The Bharat Tech"><span class="tile"><img loading="lazy" decoding="async" src="{{ url_for('static', filename='img/tech.png') }}" alt="The Bharat Tech"></span><small>Tech</small>
+      <span class="ft-pop"><img loading="lazy" decoding="async" src="{{ url_for('static', filename='img/tech.png') }}" alt="" width="270"></span></a>
+    </div>
+   </div>
+   <div class="ft-col ft-col-social">
+    <h6 class="ft-h">Follow Us</h6>
+    <p class="ft-text mb-3">Updates, projects and offers on our social platforms.</p>
+    <div class="dev-icons">
+     {%- set cls = {'facebook':'ic-fb bi-facebook','instagram':'ic-ig bi-instagram','linkedin':'ic-in bi-linkedin','x':'ic-x bi-twitter-x','youtube':'ic-yt bi-youtube','whatsapp':'ic-wa bi-whatsapp'} %}
+     {% for name, url, key in social %}
+     <a class="dev-ic {{ cls[key].split()[0] }}" href="{{ url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ name }}" title="{{ name }}"><i class="bi {{ cls[key].split()[1] }}"></i></a>
+     {% endfor %}
+    </div>
+   </div>
+  </div>
+  <div class="ft-bottom">
+   <div class="ft-copy">© {{ year }} The Bharat Group. The Bharat Steel and The Bharat Tech are our companies. · Connect &bull; Innovate &bull; Grow</div>
+   {% include "_devby.html" %}
+  </div>
+ </div>
+</footer>

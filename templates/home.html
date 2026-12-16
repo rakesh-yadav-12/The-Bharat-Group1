@@ -12,9 +12,10 @@
         <a class="btn btn-primary" href="#companies">Our companies {{ icon('arrow') }}</a>
         <a class="btn btn-ghost" href="{{ url_for('contact') }}">Contact us</a>
       </div>
+      <ul class="trust"><li>Steel supply</li><li>Websites and software</li><li>One team to talk to</li></ul>
     </div>
     <div class="hero-art">
-      <img src="{{ url_for('static', filename='img/group.png') }}" alt="The Bharat Group: Connect, Innovate, Grow">
+      <img src="{{ url_for('static', filename='img/group.png') }}" alt="The Bharat Group: Connect, Innovate, Grow" width="900" height="352" fetchpriority="high" decoding="async">
     </div>
   </div>
 </section>
@@ -24,21 +25,62 @@
     <div class="section-head">
       <span class="eyebrow">Our companies</span>
       <h2 id="co-h">Choose where you want to go</h2>
-      <p>Our robot guide will point you to the right website.</p>
+      <p>Our robot guide will take you to the right company page.</p>
     </div>
     <div class="co-grid">
       {% for slug, c in companies.items() %}
       <article class="co-card {{ slug }}">
         <div class="co-body">
-          <span class="logo"><img src="{{ url_for('static', filename='img/' ~ slug ~ '.png') }}" alt="{{ c.name }}"></span>
+          <span class="logo"><img src="{{ url_for('static', filename='img/' ~ slug ~ '.png') }}" alt="{{ c.name }}" width="700" height="274" loading="lazy" decoding="async"></span>
           <p>{{ c.line }}</p>
           <div class="btn-row">
-            <a class="btn btn-light" id="visit-{{ slug }}" href="{{ c.site }}" target="_blank" rel="noopener" data-point="{{ slug }}">Visit website {{ icon('arrow') }}</a>
+            <a class="btn btn-light" id="visit-{{ slug }}" href="{{ url_for('company', slug=slug) }}" data-point="{{ slug }}" data-msg="This is the way! Click here and I will open {{ c.name }}.">Visit {{ c.name }} {{ icon('arrow') }}</a>
           </div>
         </div>
         <div class="co-robot">{{ robot(slug, '#visit-' ~ slug) }}</div>
       </article>
       {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What we do</span>
+      <h2>Two companies. One promise.</h2>
+      <p>Pick what you need. Each company has its own page with everything it offers.</p>
+    </div>
+    <div class="svc-grid">
+      {% for slug, c in companies.items() %}
+      <article class="svc {{ slug }}">
+        <h3>{{ c.name }}</h3>
+        <ul>{% for title, text in c['items'] %}<li><span><b>{{ title }}</b>{{ text }}</span></li>{% endfor %}</ul>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="values">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">How it works</span><h2>Simple from start to finish</h2></div>
+    <ol class="steps">
+      <li><h3>Tell us what you need</h3><p>Send an enquiry or message us on WhatsApp. Choose steel or technology.</p></li>
+      <li><h3>We call you</h3><p>Our team listens, asks a few questions and explains clear options and pricing.</p></li>
+      <li><h3>We deliver</h3><p>Steel is dispatched to your site. Websites and software are built and handed over.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq-section">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">Questions</span><h2>Frequently asked</h2></div>
+    <div class="faq">
+      <details><summary>What is The Bharat Group?</summary><p>The Bharat Group is the parent group of The Bharat Steel and The Bharat Tech. Talk to us once and we connect you to the right team.</p></details>
+      <details><summary>How do I order steel?</summary><p>Open The Bharat Steel page, browse what we supply and send an enquiry. Our team will call you with a quotation.</p></details>
+      <details><summary>How do I get a website or software?</summary><p>Open The Bharat Tech page and send an enquiry. {{ companies['tech'].offer }}</p></details>
+      <details><summary>How fast will you reply?</summary><p>We call back on the phone number you give in the enquiry form. For a quicker answer, message us on WhatsApp.</p></details>
     </div>
   </div>
 </section>

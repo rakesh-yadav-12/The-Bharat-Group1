@@ -1,0 +1,41 @@
+{#- "Developed by" line with a hover pop-up of the developer's platforms. Self-contained (inline SVG + CSS + JS), used in every footer. -#}
+<style>
+.ft-bottom{flex-direction:column!important;gap:6px}
+.dby{color:#9fb0d8;font-size:.78rem;line-height:1.4;position:relative;width:100%}
+.dby-w{position:relative;display:inline-block}
+.dby-n{color:#ff8a2a;font-weight:600;text-decoration:none!important;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.dby-w:hover .dby-n,.dby-n:focus-visible,.dby-w.open .dby-n{color:#fff;border-bottom-color:#ff8a2a;outline:none}
+.dby-p{position:absolute;left:50%;bottom:100%;padding-bottom:14px;width:316px;max-width:92vw;z-index:60;visibility:hidden;opacity:0;pointer-events:none;transform:translateX(-50%) translateY(14px) scale(.8);transform-origin:50% 100%;transition:opacity .22s,transform .38s cubic-bezier(.2,.9,.3,1.35),visibility .22s;text-align:left}
+.dby-w:hover .dby-p,.dby-w:focus-within .dby-p,.dby-w.open .dby-p{visibility:visible;opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0) scale(1)}
+.dby-c{position:relative;background:#fff;border-radius:16px;padding:14px 14px 12px;color:#0a2a6b;box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 2px rgba(255,106,0,.75),0 0 28px rgba(77,163,255,.45)}
+.dby-c::after{content:"";position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:#fff}
+.dby-t{display:block;font-size:.92rem;font-weight:700;color:#0a2a6b}
+.dby-s{display:block;font-size:.72rem;color:#5b6b8f;margin:2px 0 12px}
+.dby-g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.dby-i{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none!important;color:#0a2a6b!important;font-size:.66rem;font-weight:600;opacity:0;transform:translateY(10px) scale(.4)}
+.dby-i span{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 14px -4px rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s}
+.dby-i svg{width:20px;height:20px}
+.dby-i:hover span,.dby-i:focus-visible span{transform:translateY(-3px) scale(1.1);box-shadow:0 10px 18px -4px rgba(0,0,0,.5)}
+.dby-i:focus-visible{outline:2px solid #ff6a00;outline-offset:2px;border-radius:8px}
+.dby-w:hover .dby-i,.dby-w:focus-within .dby-i,.dby-w.open .dby-i{animation:dbyPop .5s cubic-bezier(.2,.9,.3,1.5) forwards}
+.dby-i:nth-child(1){animation-delay:.05s!important}.dby-i:nth-child(2){animation-delay:.11s!important}.dby-i:nth-child(3){animation-delay:.17s!important}.dby-i:nth-child(4){animation-delay:.23s!important}.dby-i:nth-child(5){animation-delay:.29s!important}
+@keyframes dbyPop{from{opacity:0;transform:translateY(10px) scale(.4)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.dby-p{transition:opacity .15s}.dby-w:hover .dby-i,.dby-w:focus-within .dby-i,.dby-w.open .dby-i{animation:none;opacity:1;transform:none}}
+@media(max-width:640px){.dby-w{position:static}.dby-p{width:min(316px,calc(100vw - 24px))}.dby-g{gap:4px}.dby-i{font-size:.62rem}.dby-i span{width:38px;height:38px}}
+@media print{.dby-p{display:none}}
+</style>
+<div class="dby">Developed by <span class="dby-w" id="dbyW"><a class="dby-n" href="https://rakesh-yadav-full-stack-developer.onrender.com/register" target="_blank" rel="noopener noreferrer" aria-haspopup="true">Rakesh Yadav</a>
+ <div class="dby-p" role="group" aria-label="Rakesh Yadav on other platforms"><div class="dby-c">
+  <b class="dby-t">Visit Rakesh Yadav?</b><span class="dby-s">Full Stack Developer · pick where you'd like to go</span>
+  <div class="dby-g">
+   <a class="dby-i" href="https://www.linkedin.com/in/rakesh-yadav-646363329/" target="_blank" rel="noopener noreferrer"><span style="background:#0a66c2"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>LinkedIn</a>
+   <a class="dby-i" href="https://github.com/rakesh-yadav-12/full-stack-development-" target="_blank" rel="noopener noreferrer"><span style="background:#24292f"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>GitHub</a>
+   <a class="dby-i" href="https://rakesh-yadav-full-stack-developer.onrender.com/register" target="_blank" rel="noopener noreferrer"><span style="background:#ff6a00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></span>Website</a>
+   <a class="dby-i" href="mailto:ry257365@gmail.com"><span style="background:#ea4335"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>Email</a>
+   <a class="dby-i" href="tel:+919930988307"><span style="background:#16a34a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></span>Call</a>
+  </div>
+ </div></div></span></div>
+<script>(function(){var w=document.getElementById('dbyW');if(!w)return;var n=w.querySelector('.dby-n');
+n.addEventListener('click',function(e){if(window.matchMedia&&matchMedia('(hover:none)').matches&&!w.classList.contains('open')){e.preventDefault();w.classList.add('open')}});
+document.addEventListener('click',function(e){if(!w.contains(e.target))w.classList.remove('open')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')w.classList.remove('open')});})();</script>

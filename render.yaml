@@ -4,10 +4,49 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app
-    healthCheckPath: /
+    # 1 worker + 8 threads: Tech creates its tables once and its rate limit stays accurate; threads let slow database calls overlap
+    startCommand: gunicorn app:app --workers 1 --threads 8 --timeout 120 --keep-alive 20
+    healthCheckPath: /healthz
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
+      - key: FLASK_ENV
+        value: production
       - key: SECRET_KEY
         generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: MONGO_DB
+        value: bharatsteel
+      - key: STEEL_ADMIN_EMAIL
+        value: steel@thebharatgroup.com
+      - key: WHATSAPP
+        sync: false
+      - key: PHONE
+        sync: false
+      - key: EMAIL
+        value: steel@thebharatgroup.com
+      - key: STEEL_ADMIN_PASSWORD
+        sync: false
+      - key: TECH_ADMIN_EMAIL
+        value: tech@thebharatgroup.com
+      - key: TECH_ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SITE_URL
+        sync: false
+      - key: WHATSAPP_NUMBER
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: AI_MODEL
+        value: claude-sonnet-5-5
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: MAINTENANCE_FEE
+        value: "499"
+      - key: FREE_WEBSITES
+        value: "2"

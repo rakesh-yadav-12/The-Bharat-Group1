@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<div class="max-w-md mx-auto bg-white border rounded-2xl p-8 text-center shadow-sm">
+<p class="font-display italic font-extrabold text-6xl text-ember">{{ code }}</p>
+<h1 class="font-display italic text-2xl font-bold text-navy mt-1">{{ msg }}</h1>
+<div class="mt-5 flex justify-center gap-3 text-sm"><a href="{{ url_for('index') }}" class="rounded bg-ember text-white font-semibold px-4 py-2">Go to home</a><a href="{{ url_for('products') }}" class="rounded border border-navy text-navy font-semibold px-4 py-2">View products</a></div></div>{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}Your cart | The Bharat Steel{% endblock %}{% block body %}
+<h1 class="h2u font-display italic text-3xl font-bold text-navy mb-4">Your cart</h1>
+{% if items %}
+<div class="ct-wrap">
+ <section class="ct-list" aria-label="Cart items">
+  {% for c in items %}<div class="ct-row">
+   <a href="{{ B }}/product/{{c.pid}}" class="ct-img">{% if c.image %}<img src="{{ c.image }}" alt="" loading="lazy">{% endif %}</a>
+   <div class="ct-info"><a href="{{ B }}/product/{{c.pid}}" class="ct-name">{{c.name}}</a><div class="ct-sub">{{c.grade}}</div></div>
+   <form method="post" action="{{ B }}/cart/update" class="ct-qty"><input type="hidden" name="pid" value="{{c.pid}}"><label class="sr-only" for="q{{loop.index}}">Quantity in {{c.unit}}</label><input id="q{{loop.index}}" name="qty" type="number" step="0.1" min="0.1" value="{{ '%g'|format(c.qty) }}" onchange="this.form.requestSubmit()"><span class="ct-unit">{{c.unit}}</span></form>
+   <form method="post" action="{{ B }}/cart/remove"><input type="hidden" name="pid" value="{{c.pid}}"><button class="ct-x" aria-label="Remove {{c.name}}" title="Remove"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></form>
+  </div>{% endfor %}
+  <div class="ct-foot"><a href="{{ B }}/products" class="ct-link">&larr; Continue shopping</a><form method="post" action="{{ B }}/cart/clear"><button class="ct-link ct-clear">Clear cart</button></form></div>
+ </section>
+ <form method="post" action="{{ B }}/checkout" class="ct-side" aria-label="Order details">
+  <h2 class="font-display italic text-2xl font-bold text-navy">Delivery details</h2>
+  <p class="ct-note">No account needed. We confirm pricing and dispatch by phone or WhatsApp.</p>
+  <label>Your name<input name="name" required maxlength="120" autocomplete="name" value="{{ current_user.name if current_user.is_authenticated else '' }}"></label>
+  <label>Phone / WhatsApp<input name="phone" type="tel" required maxlength="30" autocomplete="tel" inputmode="tel"></label>
+  <label>Email (optional)<input name="email" type="email" maxlength="150" autocomplete="email"></label>
+  <label>Delivery location<input name="location" required maxlength="200" autocomplete="street-address" placeholder="City / site address"></label>
+  <label>Notes (optional)<textarea name="notes" rows="2" maxlength="500" placeholder="Cut length, coating, test certificates..."></textarea></label>
+  <button class="ct-place">Place order ({{ items|length }} item{{ 's' if items|length != 1 }})</button>
+ </form>
+</div>
+{% else %}
+<div class="ct-empty"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg><h2>Your cart is empty</h2><p>Add products and place one combined order. No login required.</p><a class="ct-place" href="{{ B }}/products">Browse products</a></div>
+{% endif %}{% endblock %}

@@ -1,0 +1,55 @@
+{% if request.script_root %}
+{#- Top "back to the group" bar. Set bgs_current ('steel' or 'tech') before including. -#}
+<style>
+html{--bgs-h:38px;scroll-padding-top:calc(var(--bgs-h) + 80px)}
+body{padding-top:var(--bgs-h)}
+.bgbar{--bg:#0b1424;--bd:#ffffff14;--tx:#aab4c5;--tx-b:#e6ebf3;--hov:#ffffff;--hov-bg:#ffffff12;--lab:#7d8aa0;--sep:#ffffff1f;--on-bg:#ffffff1f;--on-tx:#fff;--on-bd:#ffffff33;
+position:fixed;top:0;left:0;right:0;height:var(--bgs-h);z-index:990;font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1;background:var(--bg);border-bottom:1px solid var(--bd);-webkit-font-smoothing:antialiased}
+.bgbar-light{--bg:#f4f7fc;--bd:#dde5f2;--tx:#4b5b7c;--tx-b:#0a2a6b;--hov:#0a2a6b;--hov-bg:#0a2a6b0f;--lab:#7a88a5;--sep:#cfd8e8;--on-bg:#0a2a6b;--on-tx:#fff;--on-bd:#0a2a6b}
+.bgbar *{box-sizing:border-box}
+.bgbar-in{height:100%;width:100%;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media(min-width:640px){.bgbar-in{padding:0 24px}}
+@media(min-width:1024px){.bgbar-in{padding:0 40px}}
+.bgbar-back{display:inline-flex;align-items:center;gap:8px;height:100%;color:var(--tx)!important;text-decoration:none!important;font-size:12.5px;font-weight:500;letter-spacing:.01em;white-space:nowrap;transition:color .2s}
+.bgbar-back b{font-weight:600;color:var(--tx-b);transition:color .2s}
+.bgbar-back svg{width:14px;height:14px;flex:none;transition:transform .2s}
+.bgbar-back:hover,.bgbar-back:focus-visible{color:var(--hov)!important;outline:none}
+.bgbar-back:hover b,.bgbar-back:focus-visible b{color:var(--hov)}
+.bgbar-back:hover svg{transform:translateX(-3px)}
+.bgbar-tabs{display:flex;align-items:center;gap:4px;height:100%}
+.bgbar-lab{color:var(--lab);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-right:10px;padding-right:14px;border-right:1px solid var(--sep);line-height:14px}
+.bgbar-tab{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 12px;border-radius:6px;border:1px solid transparent;font-size:12.5px;font-weight:500;white-space:nowrap;color:var(--tx)!important;text-decoration:none!important;transition:color .2s,background .2s,border-color .2s}
+a.bgbar-tab:hover,a.bgbar-tab:focus-visible{color:var(--hov)!important;background:var(--hov-bg);outline:none}
+.bgbar-tab.on{color:var(--on-tx)!important;background:var(--on-bg);border-color:var(--on-bd);font-weight:600;cursor:pointer}
+a.bgbar-tab.on:hover,a.bgbar-tab.on:focus-visible{background:var(--on-bg);color:var(--on-tx)!important}
+.bgbar-tab.on::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff8a1f;flex:none}
+.bgbar-tab .s{display:none}
+.bgbar-back .m{display:none}
+@media(max-width:640px){.bgbar-lab,.bgbar-back .l{display:none}.bgbar-back .m{display:inline}.bgbar-tab{padding:0 10px;font-size:12px}.bgbar-tab .f{display:none}.bgbar-tab .s{display:inline}}
+@media print{.bgbar{display:none}body{padding-top:0}}
+{% if bgs_current == 'tech' %}
+.bt-nav.fixed-top{top:var(--bgs-h)}
+{% else %}
+header.sticky{top:var(--bgs-h)!important}
+.xbtn{top:calc(5rem + var(--bgs-h))!important}@media(min-width:640px){.xbtn{top:calc(6rem + var(--bgs-h))!important}}
+{% endif %}
+</style>
+<div class="bgbar{% if bgs_current == 'tech' %} bgbar-light{% endif %}" id="bgbar" role="navigation" aria-label="The Bharat Group">
+  <div class="bgbar-in">
+    <a class="bgbar-back" href="/" title="Back to The Bharat Group">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span class="l">Back to <b>The Bharat Group</b></span><span class="m"><b>Group</b></span>
+    </a>
+    <div class="bgbar-tabs">
+      <span class="bgbar-lab">Our companies</span>
+      {% if bgs_current == 'steel' %}
+      <a class="bgbar-tab on" aria-current="page" href="/steel/"><span class="f">The Bharat Steel</span><span class="s">Steel</span></a>
+      <a class="bgbar-tab" href="/tech/"><span class="f">The Bharat Tech</span><span class="s">Tech</span></a>
+      {% else %}
+      <a class="bgbar-tab" href="/steel/"><span class="f">The Bharat Steel</span><span class="s">Steel</span></a>
+      <a class="bgbar-tab on" aria-current="page" href="/tech/"><span class="f">The Bharat Tech</span><span class="s">Tech</span></a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}

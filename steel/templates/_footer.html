@@ -1,0 +1,63 @@
+{#- Footer: same design as The Bharat Tech. Steel's own logo + order: Parent, Steel (this site), Tech. -#}
+<footer class="bt-footer">
+ <div class="ft-wrap">
+  <div class="ft-row">
+   <div class="ft-col ft-col-brand">
+    <div class="ft-brand"><a href="{{ B }}/" aria-label="The Bharat Steel home"><img loading="lazy" decoding="async" src="{{ url_for('static',filename='logo-sm.png') }}" alt="The Bharat Steel"></a></div>
+    <p class="ft-tag">Strength. Innovation. Growth.</p>
+    <p class="ft-text">TMT bars, pipes, coils, plates, angles, channels and beams. Quality steel, delivered on time across India.</p>
+   </div>
+   <div class="ft-col">
+    <h6 class="ft-h">Quick Links</h6>
+    <ul class="ft-links">
+     <li><a href="{{ B }}/">Home</a></li>
+     <li><a href="{{ B }}/products">Products</a></li>
+     <li><a href="{{ B }}/#about">About</a></li>
+     <li><a href="{{ B }}/connect">Connect</a></li>
+     {% if group_home %}<li><a href="{{ group_home }}">The Bharat Group</a></li>{% endif %}
+    </ul>
+   </div>
+   <div class="ft-col">
+    <h6 class="ft-h">Contact</h6>
+    <ul class="ft-links">
+     <li><a href="tel:{{ C.phone|replace(' ','') }}"><i class="bi bi-telephone-fill"></i> {{ C.phone }}</a></li>
+     <li><a href="mailto:{{ C.email }}"><i class="bi bi-envelope-fill"></i> {{ C.email }}</a></li>
+     <li><span class="ft-plain"><i class="bi bi-geo-alt-fill"></i> Mumbai, Maharashtra</span></li>
+     <li><a href="https://wa.me/{{ C.whatsapp }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp</a></li>
+    </ul>
+   </div>
+   <div class="ft-col ft-col-group">
+    <h6 class="ft-h">Our Group</h6>
+    <p class="ft-text mb-2">The Bharat Steel is a company of The Bharat Nexus.</p>
+    <div class="ft-group">
+     {% if group_home %}<a class="ft-co" href="{{ group_home }}" title="The Bharat Group">{% else %}<div class="ft-co" title="The Bharat Nexus">{% endif %}
+      <span class="tile"><img loading="lazy" decoding="async" src="{{ url_for('static',filename='ft-nexus.png') }}" alt="The Bharat Nexus"></span><small>Parent</small>
+      <span class="ft-pop"><img loading="lazy" decoding="async" src="{{ url_for('static',filename='pop-nexus.png') }}" alt="" width="270"></span>
+     {% if group_home %}</a>{% else %}</div>{% endif %}
+     <a class="ft-co is-here" href="{{ B }}/" title="The Bharat Steel" aria-current="page"><span class="tile"><img loading="lazy" decoding="async" src="{{ url_for('static',filename='ft-steel.png') }}" alt="The Bharat Steel"></span><small>Steel</small>
+      <span class="ft-pop"><img loading="lazy" decoding="async" src="{{ url_for('static',filename='logo.png') }}" alt="" width="270"></span></a>
+     {% if group_home %}<a class="ft-co" href="/tech/" title="Visit The Bharat Tech">{% else %}<div class="ft-co" title="The Bharat Tech">{% endif %}
+      <span class="tile"><img loading="lazy" decoding="async" src="{{ url_for('static',filename='ft-tech.png') }}" alt="The Bharat Tech"></span><small>Tech</small>
+      <span class="ft-pop"><img loading="lazy" decoding="async" src="{{ url_for('static',filename='pop-tech.png') }}" alt="" width="270"></span>
+     {% if group_home %}</a>{% else %}</div>{% endif %}
+    </div>
+   </div>
+   <div class="ft-col ft-col-social">
+    <h6 class="ft-h">Follow Us</h6>
+    <p class="ft-text mb-3">Updates, projects and offers on our social platforms.</p>
+    <div class="dev-icons">
+     <a class="dev-ic ic-fb" href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><i class="bi bi-facebook"></i></a>
+     <a class="dev-ic ic-ig" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><i class="bi bi-instagram"></i></a>
+     <a class="dev-ic ic-in" href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+     <a class="dev-ic ic-x" href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><i class="bi bi-twitter-x"></i></a>
+     <a class="dev-ic ic-yt" href="https://youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i class="bi bi-youtube"></i></a>
+     <a class="dev-ic ic-wa" href="https://wa.me/{{ C.whatsapp }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+    </div>
+   </div>
+  </div>
+  <div class="ft-bottom">
+   <div class="ft-copy">© {{ year }} The Bharat Steel · a company of The Bharat Nexus. All rights reserved.{% if group_home %} · <a href="{{ group_home }}">The Bharat Group</a>{% endif %}</div>
+   {% include "_devby.html" %}
+  </div>
+ </div>
+</footer>

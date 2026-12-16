@@ -1,0 +1,111 @@
+/* ===== Shared "Tech look" footer (used by The Bharat Steel and The Bharat Group) =====
+   Same design as The Bharat Tech footer. Self-contained: no Bootstrap / Tailwind needed.
+   Icons use Bootstrap Icons (loaded in <head>). Keep this file identical in steel/static and static. */
+.bt-footer{--f-navy-d:#06173d;--f-blue:#1d4fa8;--f-orange:#ff6a00;--f-orange-l:#ff8a2a;
+ position:relative;background:var(--f-navy-d);color:#b8c6e6;padding:40px 0 120px;font-size:.85rem;line-height:1.5;
+ font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;margin-top:2.5rem}
+.bt-footer *,.bt-footer *::before,.bt-footer *::after{box-sizing:border-box}
+@media(min-width:992px){.bt-footer{padding-bottom:44px}}
+.bt-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--f-orange),#4da3ff,var(--f-orange),transparent);background-size:200% 100%;animation:ftflow 4s linear infinite}
+@keyframes ftflow{to{background-position:-200% 0}}
+.bt-footer a{text-decoration:none!important}
+.bt-footer p,.bt-footer ul,.bt-footer h6{margin:0;padding:0}
+.bt-footer ul{list-style:none}
+.bt-footer img{display:block;max-width:100%}
+
+.ft-wrap{width:min(1320px,100% - 32px);margin-inline:auto}
+@media(min-width:640px){.ft-wrap{width:min(1320px,100% - 48px)}}
+@media(min-width:1024px){.ft-wrap{width:min(1320px,100% - 80px)}}
+.ft-row{display:grid;grid-template-columns:1.35fr .9fr 1.35fr 1.5fr 1.2fr;gap:28px 32px;align-items:start}
+
+/* brand */
+.ft-brand{display:flex}
+.ft-brand a,.ft-brand span.ft-logo{display:block}
+.ft-brand img{height:56px;width:auto;background:#fff;border-radius:8px;padding:4px 8px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;transform-origin:left center;position:relative}
+.ft-tag{color:var(--f-orange-l);font-weight:600;font-size:.82rem;margin:12px 0 6px!important}
+.ft-text{color:#9fb0d8;font-size:.78rem;line-height:1.6;margin:0}
+.mb-1{margin-bottom:.25rem!important}.mb-2{margin-bottom:.5rem!important}.mb-3{margin-bottom:1rem!important}
+
+/* headings + link lists */
+.ft-h{color:#fff;font-weight:600;font-size:.78rem;letter-spacing:1.2px;text-transform:uppercase;margin:0 0 14px!important;position:relative;padding-bottom:8px!important;font-family:inherit;line-height:1.4}
+.ft-h::after{content:"";position:absolute;left:0;bottom:0;width:24px;height:2px;background:var(--f-orange);transition:width .4s}
+.ft-col:hover>.ft-h::after{width:48px}
+.ft-links li{margin-bottom:8px}.ft-links a{overflow-wrap:anywhere}
+.ft-links a,.ft-links span.ft-plain{color:#b8c6e6;font-size:.82rem;transition:.2s;display:inline-block}
+.ft-links a::before{content:"›";display:inline-block;width:0;opacity:0;color:var(--f-orange-l);transition:.2s}
+.ft-links a:hover{color:var(--f-orange-l)}.ft-links a:hover::before{width:10px;opacity:1}
+.ft-links .bi{color:#25d366}
+.ft-links .bi-telephone-fill,.ft-links .bi-envelope-fill,.ft-links .bi-geo-alt-fill{color:var(--f-orange-l)}
+
+/* "Our Group" logo tiles */
+.ft-group{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative}
+.ft-co{display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;color:inherit}
+.ft-co .tile{position:relative;z-index:0;overflow:hidden;border-radius:8px;height:64px;width:100%;display:flex;align-items:center;justify-content:center;padding:3px 6px;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.9,.3,1.3),box-shadow .35s}
+.ft-co .tile::before{content:"";position:absolute;inset:-80%;z-index:-2;background:conic-gradient(from 0deg,transparent 0 65%,var(--f-orange) 82%,#4da3ff 100%);animation:ftspin 3.5s linear infinite}
+.ft-co .tile::after{content:"";position:absolute;inset:1.5px;border-radius:7px;background:#fff;z-index:-1}
+@keyframes ftspin{to{transform:rotate(360deg)}}
+.ft-co .tile img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.ft-co small{font-size:.66rem;color:#9fb0d8;transition:.2s}
+.ft-co.is-here small{color:var(--f-orange-l);font-weight:600}
+.ft-co:hover{z-index:30}
+.ft-co:hover .tile{box-shadow:0 0 16px rgba(77,163,255,.6),0 0 22px rgba(255,106,0,.35)}
+.ft-co:hover .tile::before{animation-duration:1.2s}
+.ft-co:hover small{color:var(--f-orange-l)}
+.ft-pop{position:absolute;bottom:calc(100% + 14px);left:50%;background:#fff;border-radius:12px;padding:10px 14px;display:block;line-height:0;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,12px) scale(.92);transition:opacity .25s,transform .3s cubic-bezier(.2,.9,.3,1.3),visibility .25s;box-shadow:0 14px 36px rgba(0,0,0,.55),0 0 0 2px rgba(255,106,0,.7),0 0 26px rgba(77,163,255,.55)}
+.ft-pop img{display:block;max-width:min(340px,80vw);height:auto}
+.ft-pop::after{content:"";position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff}
+.ft-co:first-child .ft-pop{left:0;transform:translate(0,12px) scale(.92);transform-origin:0 100%}
+.ft-co:first-child .ft-pop::after{left:26px;margin-left:0}
+.ft-co:last-child .ft-pop{left:auto;right:0;transform:translate(0,12px) scale(.92);transform-origin:100% 100%}
+.ft-co:last-child .ft-pop::after{left:auto;right:26px;margin-left:0}
+.ft-co:hover .ft-pop{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+.ft-co:first-child:hover .ft-pop,.ft-co:last-child:hover .ft-pop{transform:translate(0,0) scale(1)}
+
+/* developer */
+.dev-name{font-weight:700;font-size:.95rem;background:linear-gradient(90deg,#fff,var(--f-orange-l),#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ftshine 3s linear infinite}
+@keyframes ftshine{to{background-position:200% center}}
+.ft-role{color:#b8c6e6;font-size:.78rem;font-family:ui-monospace,Consolas,monospace}
+.ft-role::after{content:"▍";color:var(--f-orange-l);margin-left:2px;animation:ftblink 1s steps(1) infinite}
+@keyframes ftblink{50%{opacity:0}}
+.dev-icons{display:flex;gap:6px;flex-wrap:wrap}
+.dev-ic{position:relative;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;line-height:1;color:#fff!important;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);opacity:0;transform:translateY(10px);animation:fticin .5s ease forwards;transition:transform .2s,background .2s,box-shadow .2s}
+.dev-ic::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid var(--f-orange-l);opacity:0;animation:ftping 2.8s ease-out infinite}
+.dev-ic:nth-child(2),.dev-ic:nth-child(2)::after{animation-delay:.08s,.5s}.dev-ic:nth-child(3){animation-delay:.16s}.dev-ic:nth-child(3)::after{animation-delay:1s}.dev-ic:nth-child(4){animation-delay:.24s}.dev-ic:nth-child(4)::after{animation-delay:1.5s}.dev-ic:nth-child(5){animation-delay:.32s}.dev-ic:nth-child(5)::after{animation-delay:2s}.dev-ic:nth-child(6){animation-delay:.4s}.dev-ic:nth-child(6)::after{animation-delay:2.4s}
+@keyframes fticin{to{opacity:1;transform:none}}
+@keyframes ftping{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.7);opacity:0}}
+.dev-ic:hover{transform:translateY(-3px) scale(1.12)}
+.ic-in:hover{background:#0a66c2;box-shadow:0 0 14px #0a66c2}.ic-gh:hover{background:#24292f;box-shadow:0 0 14px #8b949e}
+.ic-web:hover{background:var(--f-orange);box-shadow:0 0 14px var(--f-orange)}.ic-mail:hover{background:#ea4335;box-shadow:0 0 14px #ea4335}.ic-call:hover{background:#22c55e;box-shadow:0 0 14px #22c55e}
+.ic-fb:hover{background:#1877f2;box-shadow:0 0 14px #1877f2}.ic-ig:hover{background:#e1306c;box-shadow:0 0 14px #e1306c}.ic-x:hover{background:#000;box-shadow:0 0 14px #8b949e}.ic-yt:hover{background:#f00;box-shadow:0 0 14px #f00}.ic-wa:hover{background:#25d366;box-shadow:0 0 14px #25d366}
+
+/* bottom bar */
+.ft-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-top:14px;display:flex;justify-content:center;align-items:center;text-align:center}
+.ft-copy{font-size:.75rem;color:#9fb0d8}
+.ft-copy a{color:inherit;text-decoration:underline!important}
+.ft-copy a:hover{color:var(--f-orange-l)}
+
+@media(hover:hover){
+ .ft-brand a:hover img,.ft-brand span.ft-logo:hover img{transform:scale(1.35);z-index:20;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+ .ft-co:hover .tile{transform:translateY(-4px) scale(1.12)}
+}
+
+/* tablets + phones: 2 columns, centered (same as Tech) */
+@media(max-width:991px){
+ .ft-row{grid-template-columns:repeat(2,1fr);gap:28px 24px}
+ .ft-col{text-align:center}
+ .ft-col-brand,.ft-col-group,.ft-col-social{grid-column:1/-1}
+ .ft-brand{justify-content:center}
+ .ft-h::after{left:50%;transform:translateX(-50%)}
+ .ft-links a::before{display:none}
+ .ft-group{max-width:420px;margin-left:auto;margin-right:auto}
+ .dev-icons{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+ .dev-ic{opacity:1;transform:none;animation:none}.dev-ic::after{display:none}
+ .bt-footer::before{animation:none;background:var(--f-orange)}
+ .ft-co .tile::before,.dev-name,.ft-role::after{animation:none}
+}
+.social-band+.bt-footer{margin-top:0}
+@media print{.bt-footer{display:none}}
+
+@media(max-width:480px){.ft-row{grid-template-columns:1fr;gap:26px}}

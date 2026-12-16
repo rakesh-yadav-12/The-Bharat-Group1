@@ -42,3 +42,5 @@ Robot drawing: templates/_robot.html
 ## Notes
 - Bharat Tech needs no login for visitors: "Get Free Website" (`/tech/project/new`) and the AI generator (`/tech/generator`) are open. After a request the visitor gets a private status link. The old account pages still exist at `/tech/login` for the admin panel (`/tech/admin`).
 - A company switcher button sits inside the navbar of Steel and Tech. Its dropdown shows the logos of The Bharat Group, Steel and Tech, marks the page you are on ("You are here") and links to the others. It is in `steel/templates/_company_switch.html` and `tech/templates/_company_switch.html`.
+## official free deploy link on render
+<https://the-bharat-group1.onrender.com/>

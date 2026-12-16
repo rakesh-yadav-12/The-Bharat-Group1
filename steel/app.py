@@ -71,8 +71,8 @@ def role_required(*roles):
     return d
 def _rating_stats():
     def load():
-        r = next(iter(db.ratings.aggregate([{"$group": {"_id": None, "n": {"$sum": 1}, "avg": {"$avg": "$rating"}}}])), None)
-        return dict(count=r["n"], avg=round(r["avg"], 1)) if r else dict(count=0, avg=0)
+        r = next(iter(db.ratings.aggregate([{"$match": {"rating": {"$in": [1, 2, 3, 4, 5]}}}, {"$group": {"_id": None, "n": {"$sum": 1}, "avg": {"$avg": "$rating"}}}])), None)
+        return dict(count=r["n"], avg=round(r["avg"], 1)) if r and r["avg"] is not None else dict(count=0, avg=0)
     return cached("rating", 20, load)   # was: 2 database queries on EVERY page view
 def visitors_count(): return _rating_stats()["count"]
 def rating_summary(): return _rating_stats()

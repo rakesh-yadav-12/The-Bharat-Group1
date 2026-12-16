@@ -3,7 +3,7 @@
 ## Run on your computer
     pip install -r requirements.txt
     python app.py
-Open http://127.0.0.1:5000
+Open https://the-bharat-group1.onrender.com/
 
 ## See enquiries
     flask --app app enquiries
